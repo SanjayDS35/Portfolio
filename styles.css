@@ -289,7 +289,7 @@ img, svg { display: block; max-width: 100%; }
 
 .spread-card {
   position: absolute;
-  width: clamp(180px, min(21vw, 29svh), 320px);
+  width: clamp(205px, min(23.5vw, 33svh), 370px);
   border-radius: 16px;
   overflow: hidden;
   background: #ffffff;
@@ -313,17 +313,17 @@ img, svg { display: block; max-width: 100%; }
   z-index: 4;
 }
 
-/* Top Row — stays cleanly in upper band on EVERY screen ratio */
-.sc-1 { left: 1.5%;  top: -7%;  transform: rotate(-14deg) scale(0.96); z-index: 1; }
-.sc-2 { left: 22%;   top: -12%; transform: rotate(-6deg)  scale(1.0);  z-index: 2; }
-.sc-3 { right: 22%;  top: -12%; transform: rotate(6deg)   scale(1.0);  z-index: 2; }
-.sc-4 { right: 1.5%; top: -7%;  transform: rotate(14deg)  scale(0.96); z-index: 1; }
+/* Top Row — fills width edge-to-edge while staying cleanly above text */
+.sc-1 { left: 1%;    top: -8%;  transform: rotate(-14deg) scale(0.96); z-index: 1; }
+.sc-2 { left: 26%;   top: -13%; transform: rotate(-6deg)  scale(1.0);  z-index: 2; }
+.sc-3 { right: 26%;  top: -13%; transform: rotate(6deg)   scale(1.0);  z-index: 2; }
+.sc-4 { right: 1%;   top: -8%;  transform: rotate(14deg)  scale(0.96); z-index: 1; }
 
-/* Bottom Row — stays cleanly in lower band with generous black gap for text */
-.sc-5 { left: 2.5%;  bottom: -14%; transform: rotate(12deg)  scale(0.96); z-index: 1; }
-.sc-6 { left: 23%;   bottom: -17%; transform: rotate(5deg)   scale(1.0);  z-index: 2; }
-.sc-7 { right: 23%;  bottom: -17%; transform: rotate(-5deg)  scale(1.0);  z-index: 2; }
-.sc-8 { right: 2.5%; bottom: -14%; transform: rotate(-12deg) scale(0.96); z-index: 1; }
+/* Bottom Row — fills lower half seamlessly with balanced center framing */
+.sc-5 { left: 1.5%;  bottom: -14%; transform: rotate(12deg)  scale(0.96); z-index: 1; }
+.sc-6 { left: 26.5%; bottom: -17%; transform: rotate(5deg)   scale(1.0);  z-index: 2; }
+.sc-7 { right: 26.5%;bottom: -17%; transform: rotate(-5deg)  scale(1.0);  z-index: 2; }
+.sc-8 { right: 1.5%; bottom: -14%; transform: rotate(-12deg) scale(0.96); z-index: 1; }
 
 /* Crisp dark horizontal band + subtle radial vignette so white hero text always pops */
 .hero-scrim {
@@ -333,14 +333,14 @@ img, svg { display: block; max-width: 100%; }
   pointer-events: none;
   background:
     linear-gradient(to bottom,
-      rgba(0, 0, 0, 0.52) 0%,
-      rgba(0, 0, 0, 0.14) 22%,
-      rgba(0, 0, 0, 0.84) 37%,
-      rgba(0, 0, 0, 0.90) 50%,
-      rgba(0, 0, 0, 0.84) 63%,
-      rgba(0, 0, 0, 0.18) 80%,
+      rgba(0, 0, 0, 0.44) 0%,
+      rgba(0, 0, 0, 0.12) 20%,
+      rgba(0, 0, 0, 0.80) 36%,
+      rgba(0, 0, 0, 0.88) 50%,
+      rgba(0, 0, 0, 0.80) 64%,
+      rgba(0, 0, 0, 0.16) 82%,
       #000000 100%),
-    radial-gradient(ellipse 68% 42% at 50% 50%, rgba(0, 0, 0, 0.65) 0%, transparent 100%);
+    radial-gradient(ellipse 68% 42% at 50% 50%, rgba(0, 0, 0, 0.58) 0%, transparent 100%);
 }
 
 .hero-inner {
