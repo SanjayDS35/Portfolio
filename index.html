@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sanjay D S — CS Student · CP · Chess · Research</title>
+  <meta name="description" content="Single-page portfolio for a Computer Science student — Competitive Programming, Chess, and Research." />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' https://fonts.googleapis.com 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://codeforces.com https://api.chess.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23000000'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='%23f3f2ee'%3E%E2%99%A0%3C/text%3E%3C/svg%3E" />
+
+  <!-- One Unified Font System Across Every Chapter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css?v=17" />
+</head>
+<body>
+  <!-- Floating Glass Capsule Navigation -->
+  <div class="scroll-progress" id="nav-progress" aria-hidden="true"></div>
+  <header class="nav">
+    <nav class="nav-dock" aria-label="Primary">
+      <a href="#intro" class="brand">
+        <span id="nav-name">Sanjay D S</span>
+      </a>
+
+      <span class="nav-sep" aria-hidden="true"></span>
+
+      <ul class="nav-links">
+        <li><a href="#intro" class="active">Home</a></li>
+        <li><a href="#cp">CP</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#chess">Chess</a></li>
+      </ul>
+
+      <a href="#contact" class="nav-contact">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =================================================================
+         01 / INTRO — Full-Screen 8-Card Spread (User's Exact Cards)
+         ================================================================= -->
+    <section class="hero" id="intro">
+      <div class="poker-stage" id="poker-stage" aria-hidden="true">
+        <!-- Top Row -->
+        <div class="spread-card sc-1 sc-left"><img src="assets/card-kd.png" alt="" /></div>
+        <div class="spread-card sc-2 sc-left"><img src="assets/card-qh.png" alt="" /></div>
+        <div class="spread-card sc-3 sc-right"><img src="assets/card-jc.png" alt="" /></div>
+        <div class="spread-card sc-4 sc-right"><img src="assets/card-10s.png" alt="" /></div>
+        <!-- Bottom Row (fills lower viewport edge-to-edge) -->
+        <div class="spread-card sc-5 sc-left"><img src="assets/card-10s.png" alt="" /></div>
+        <div class="spread-card sc-6 sc-left"><img src="assets/card-jc.png" alt="" /></div>
+        <div class="spread-card sc-7 sc-right"><img src="assets/card-qh.png" alt="" /></div>
+        <div class="spread-card sc-8 sc-right"><img src="assets/card-kd.png" alt="" /></div>
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-meta">CS Student · Competitive Programming · Chess · Research</div>
+        <h1 class="hero-name" id="hero-name">Your Name</h1>
+        <p class="hero-intro" id="hero-bio">
+          Undergraduate in Computer Science focused on competitive programming, chess, and systems research.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#cp" class="btn-primary">Explore ↓</a>
+          <button type="button" class="btn-ghost" id="copy-email-hero">Copy email</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 / COMPETITIVE PROGRAMMING (Full-Screen Codeforces 3-Bar Backdrop)
+         ================================================================= -->
+    <section class="chapter cp-fullscreen" id="cp">
+      <!-- Giant Codeforces 3-Bar Background matching user sketch -->
+      <div class="cf-bg-bars" id="cf-bg-bars" aria-hidden="true">
+        <div class="cf-big-bar cf-bar-yellow"></div>
+        <div class="cf-big-bar cf-bar-blue"></div>
+        <div class="cf-big-bar cf-bar-red"></div>
+      </div>
+
+      <div class="cp-wrap">
+        <div class="ch-head cp-head">
+          <div>
+            <div class="ch-kicker">
+              <span class="cf-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>01 / Competitive Programming</span>
+            </div>
+            <h2 class="ch-title cp-title">Codeforces.</h2>
+          </div>
+          <p class="ch-sub">
+            <a href="https://codeforces.com/profile/sanjayds35" target="_blank" rel="noopener noreferrer" class="profile-handle-link">codeforces.com/profile/sanjayds35 ↗</a>
+          </p>
+        </div>
+
+        <div class="stats-strip cp-stats tnum">
+          <div class="stat-cell">
+            <div class="stat-num" id="stat-rating">981</div>
+            <div class="stat-lbl">Current / Max Rating</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num" id="stat-rank" style="color:#c8c8cf;">Newbie</div>
+            <div class="stat-lbl">Codeforces Rank</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-num" id="stat-solved">193</div>
+            <div class="stat-lbl">Problems Solved</div>
+          </div>
+        </div>
+
+        <div class="cp-grid cp-grid-full">
+          <div>
+            <div class="panel-cap">
+              <span>Rating progression</span>
+              <span id="cf-readout" style="color:var(--text);">Hover a point</span>
+            </div>
+            <div class="cf-graph-box">
+              <svg id="cf-svg" viewBox="0 0 640 265" aria-label="Codeforces-style rating progression"></svg>
+            </div>
+          </div>
+
+          <div>
+            <div class="panel-cap">
+              <span>Contests</span>
+              <span>Rank · Δ</span>
+            </div>
+            <div class="clean-list cp-contests tnum" id="contest-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         02 / RESEARCH (Full-Screen Cutaway Robot Diorama on Pure Black)
+         ================================================================= -->
+    <section class="chapter res-fullscreen" id="research">
+      <div class="res-wrap">
+        <div class="res-layout">
+          <!-- Left Column: Massive Heading + Huge Robot Diorama -->
+          <div class="res-left-col">
+            <div class="res-head-block">
+              <div class="ch-kicker">
+                <span class="res-dot" aria-hidden="true"></span>
+                <span>02 / Research</span>
+              </div>
+              <h2 class="res-mega-title" id="res-mega-title">Research.</h2>
+            </div>
+
+            <div class="robot-art">
+              <img id="robot-img" src="assets/robot-cutout.png" alt="Cutaway robot head character containing CPUs, server racks, and cascading data streams" />
+            </div>
+          </div>
+
+          <!-- Right Column: 3 Big Stacked Open Research Entries -->
+          <div class="res-right-col">
+            <div class="res-entries" id="research-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         03 / CHESS (Flanking Animated Pieces + Center Stats Dashboard)
+         ================================================================= -->
+    <section class="chapter chess-fullscreen" id="chess">
+      <!-- Green-marked zones: 10 layered flanking Chess.com green & cream pieces -->
+      <div class="chess-flank chess-flank-left" aria-hidden="true">
+        <img class="flank-piece fp-king" src="assets/piece-king.png" alt="" />
+        <img class="flank-piece fp-rook" src="assets/piece-rook.png" alt="" />
+        <img class="flank-piece fp-bishop" src="assets/piece-bishop.png" alt="" />
+        <img class="flank-piece fp-pawn-lt" src="assets/piece-pawn.png" alt="" />
+        <img class="flank-piece fp-knight-lb" src="assets/piece-knight.png" alt="" />
+      </div>
+      <div class="chess-flank chess-flank-right" aria-hidden="true">
+        <img class="flank-piece fp-knight" src="assets/piece-knight.png" alt="" />
+        <img class="flank-piece fp-queen" src="assets/piece-queen.png" alt="" />
+        <img class="flank-piece fp-pawn-r" src="assets/piece-pawn.png" alt="" />
+        <img class="flank-piece fp-bishop-rt" src="assets/piece-bishop.png" alt="" />
+        <img class="flank-piece fp-rook-rb" src="assets/piece-rook.png" alt="" />
+      </div>
+
+      <!-- Red-marked center zone: Matches, Peak Rating & Wins Stats -->
+      <div class="chess-center-wrap">
+        <div class="chess-head-center">
+          <div class="ch-kicker">
+            <span class="chess-dot" aria-hidden="true"></span>
+            <span>03 / Chess</span>
+          </div>
+          <h2 class="chess-mega-title">Over the board.</h2>
+          <p class="chess-sub-center">
+            <a href="https://www.chess.com/member/ds_sanjay" target="_blank" rel="noopener noreferrer" class="profile-handle-link">chess.com/member/ds_sanjay ↗</a>
+          </p>
+        </div>
+
+        <!-- Primary 3 Big Stats -->
+        <div class="chess-kpi-grid tnum" id="chess-kpi-grid">
+          <div class="chess-kpi">
+            <div class="ck-num" id="cs-matches" data-target="1453">0</div>
+            <div class="ck-lbl">Matches Played</div>
+          </div>
+          <div class="chess-kpi kpi-peak">
+            <div class="ck-num" id="cs-peak" data-target="869">0</div>
+            <div class="ck-lbl">Peak Rating (Rapid)</div>
+          </div>
+          <div class="chess-kpi kpi-wins">
+            <div class="ck-num" id="cs-wins" data-target="748">0</div>
+            <div class="ck-lbl">Total Wins</div>
+          </div>
+        </div>
+
+        <!-- Win / Draw / Loss Visual Bar -->
+        <div class="wdl-panel">
+          <div class="wdl-head tnum">
+            <span><i class="wdl-dot w"></i>Wins <strong id="cs-win-pct">51.5%</strong></span>
+            <span><i class="wdl-dot d"></i>Draws <strong id="cs-draw-pct">2.1%</strong></span>
+            <span><i class="wdl-dot l"></i>Losses <strong id="cs-loss-pct">46.4%</strong></span>
+          </div>
+          <div class="wdl-track">
+            <div class="wdl-seg w" id="wdl-w" style="--w:51.5%;"></div>
+            <div class="wdl-seg d" id="wdl-d" style="--w:2.1%;"></div>
+            <div class="wdl-seg l" id="wdl-l" style="--w:46.4%;"></div>
+          </div>
+        </div>
+
+        <!-- Secondary Format Peaks -->
+        <div class="chess-format-row tnum" id="chess-format-row"></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CONTACT
+         ================================================================= -->
+    <section class="chapter contact-section" id="contact">
+      <div class="contact-watermark" aria-hidden="true">♠</div>
+      <div class="contact-wrap">
+        <div class="contact-top">
+          <div class="ch-kicker">
+            <span class="contact-dot" aria-hidden="true"></span>
+            <span>04 / Contact</span>
+          </div>
+          <h2 class="contact-mega-title">Get in touch.</h2>
+          <p class="contact-lead">
+            Open to research collaborations, competitive programming discussions, internships, or a game of chess.
+          </p>
+        </div>
+
+        <div class="contact-email-bar">
+          <a href="mailto:dssanjay764@gmail.com" class="contact-email-link" id="contact-email-link">dssanjay764@gmail.com</a>
+          <div class="contact-email-actions">
+            <button type="button" class="btn-ghost btn-pill" id="copy-email-contact">Copy email</button>
+            <a href="mailto:dssanjay764@gmail.com" class="btn-primary btn-pill" id="send-email-contact">Send mail ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-grid" id="contact-links"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="contact-wrap foot-inner">
+      <span id="foot-copy">© 2026 Sanjay D S</span>
+      <a href="#intro" class="foot-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" integrity="sha384-tKsJDT6PlUI0pSBt9/sBKJluKgA19/a6mBrDsZaXotLB4ZYfMGM6xt6/WgGpYhTm" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" integrity="sha384-Z3REaz79l2IaAZqJsSABtTbhjgOUYyV3p90XNnAPCSHg3EMTz1fouunq9WZRtj3d" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script type="module" src="js/main.js?v=16"></script>
+</body>
+</html>
