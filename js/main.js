@@ -624,8 +624,8 @@ function initScroll() {
         { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [14, 5, -5, -14][i] ?? 0, scale: (i) => (i === 1 || i === 2 ? 1.0 : 0.96), opacity: 1, duration: 0.95, stagger: 0.07, ease: 'back.out(1.2)', overwrite: 'auto' }
       ),
       gsap.fromTo(heroItems,
-        { y: 26, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.75, stagger: 0.08, delay: 0.18, ease: 'power3.out', overwrite: 'auto' }
+        { y: 18, opacity: 0.9 },
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, delay: 0.04, ease: 'power3.out', overwrite: 'auto' }
       )
     );
   }
@@ -642,7 +642,7 @@ function initScroll() {
       line.style.strokeDasharray = String(len);
       gsap.fromTo(line,
         { strokeDashoffset: len },
-        { strokeDashoffset: 0, duration: 1.25, ease: 'power2.out', overwrite: 'auto' }
+        { strokeDashoffset: 0, duration: 0.85, ease: 'power2.out', overwrite: 'auto' }
       );
     }
 
@@ -654,7 +654,7 @@ function initScroll() {
       const proxy = { v: 0 };
       const tw = gsap.to(proxy, {
         v: target,
-        duration: 1.05,
+        duration: 0.7,
         ease: 'power2.out',
         onUpdate: () => { el.textContent = Math.round(proxy.v).toLocaleString(); }
       });
@@ -689,7 +689,8 @@ function initScroll() {
 
       if (lenis) {
         lenis.scrollTo(href === '#intro' ? 0 : target, {
-          duration: 1.05,
+          duration: 0.9,
+          force: true,
           onComplete: finishScroll
         });
       } else {
@@ -907,7 +908,7 @@ function initScroll() {
       const target = Number(el.dataset.target || 0);
       const proxy = { v: 0 };
       const tw = gsap.to(proxy, {
-        v: target, duration: 1.05, ease: 'power2.out',
+        v: target, duration: 0.7, ease: 'power2.out',
         onUpdate: () => { el.textContent = Math.round(proxy.v).toLocaleString(); }
       });
       activeCounterTweens.push(tw);
