@@ -36,8 +36,15 @@ html {
   font-family: var(--sans);
   font-size: 16px;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
+  scrollbar-color: rgba(255, 255, 255, 0.22) #000000;
+  scrollbar-width: thin;
 }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #000000; }
+::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.35); }
 
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
@@ -1443,11 +1450,8 @@ footer {
 .toast.show { opacity: 1; transform: translateY(0); }
 
 @media (max-width: 940px) {
-  .cp-grid, .cp-grid-full { grid-template-columns: 1fr; gap: 24px; }
-  .cp-stats { padding: 6px 24px; }
-  .stats-strip { grid-template-columns: 1fr; }
-  .cp-stats .stat-cell, .stat-cell { border-bottom: 1px solid rgba(255, 255, 255, 0.14); padding: 18px 0; text-align: center; }
-  .cp-stats .stat-cell:last-child, .stat-cell:last-child { border-bottom: none; }
+  .cp-grid, .cp-grid-full { grid-template-columns: 1fr; gap: 22px; }
+  .cp-stats { padding: 4px 16px; }
   .spread-card { width: clamp(140px, 31vw, 230px); border-radius: 12px; }
   .sc-1 { left: -6%; top: 5%; }
   .sc-2 { left: 17%; top: 2%; }
@@ -1457,7 +1461,7 @@ footer {
   .sc-6 { left: 17%; bottom: -5%; }
   .sc-7 { right: 17%; bottom: -5%; }
   .sc-8 { right: -6%; bottom: -3%; }
-  .hero-intro { width: 92vw; }
+  .hero-intro { width: 100%; max-width: 620px; padding: 0 4px; }
 }
 
 @media (max-width: 640px) {
@@ -1466,74 +1470,101 @@ footer {
   .nav-dock { padding: 5px; gap: 2px; max-width: calc(100vw - 16px); }
   .brand, .nav-sep { display: none; }
   .nav-links { gap: 1px; }
-  .nav-links a { font-size: 0.62rem; padding: 7px 10px; letter-spacing: 0.04em; }
-  .nav-contact { display: inline-flex; margin-left: 2px; font-size: 0.62rem; padding: 7px 10px; letter-spacing: 0.04em; }
+  .nav-links a { font-size: 0.62rem; padding: 7px 9px; letter-spacing: 0.04em; }
+  .nav-contact { display: inline-flex; margin-left: 2px; font-size: 0.62rem; padding: 7px 9px; letter-spacing: 0.04em; }
 
-  /* Hero section */
-  .hero { padding: 80px 18px 36px; }
-  .spread-card { width: clamp(106px, 31vw, 152px); border-radius: 10px; }
-  .sc-1 { left: -9%; top: 8%; }
-  .sc-2 { left: 15%; top: 6%; }
-  .sc-3 { right: 15%; top: 6%; }
-  .sc-4 { right: -9%; top: 8%; }
-  .sc-5 { left: -9%; bottom: -2%; }
-  .sc-6 { left: 15%; bottom: -3%; }
-  .sc-7 { right: 15%; bottom: -3%; }
-  .sc-8 { right: -9%; bottom: -2%; }
-  .hero-meta { font-size: 0.62rem; letter-spacing: 0.1em; line-height: 1.5; max-width: 300px; margin: 0 auto 12px; }
-  .hero-name { font-size: clamp(2.85rem, 15vw, 4.4rem); margin-bottom: 14px; }
-  .hero-intro { font-size: 0.96rem; margin-bottom: 22px; }
+  /* Hero section — crisp centered text with zero overflow */
+  .hero { padding: 76px 18px 36px; }
+  .hero-inner { width: 100%; max-width: 100%; padding: 12px 0; }
+  .spread-card { width: clamp(104px, 30vw, 146px); border-radius: 10px; }
+  .sc-1 { left: -8%; top: 9%; }
+  .sc-2 { left: 16%; top: 6%; }
+  .sc-3 { right: 16%; top: 6%; }
+  .sc-4 { right: -8%; top: 9%; }
+  .sc-5 { left: -8%; bottom: -2%; }
+  .sc-6 { left: 16%; bottom: -3%; }
+  .sc-7 { right: 16%; bottom: -3%; }
+  .sc-8 { right: -8%; bottom: -2%; }
+  .hero-meta { font-size: 0.62rem; letter-spacing: 0.1em; line-height: 1.5; max-width: 290px; margin: 0 auto 10px; }
+  .hero-name { font-size: clamp(2.75rem, 14.5vw, 4.2rem); margin-bottom: 12px; }
+  .hero-intro { width: 100%; max-width: 330px; font-size: 0.94rem; margin: 0 auto 22px; padding: 0; }
   .hero-actions { gap: 10px; }
   .hero-actions .btn-primary, .hero-actions .btn-ghost { padding: 11px 16px; font-size: 0.7rem; }
 
-  /* Codeforces section — slim responsive background bars that fit 360px+ */
-  .cp-fullscreen { padding: 84px 0 56px; min-height: auto; }
-  .cf-bg-bars { gap: 12px; padding: 8vh 14px 4vh; }
-  .cf-big-bar { width: clamp(78px, 26vw, 118px); border-radius: 18px; opacity: 0.42; }
+  /* Codeforces section — subtle faded top bar backdrop + compact 3-col stats */
+  .cp-fullscreen { padding: 78px 0 48px; min-height: auto; }
+  .cf-bg-bars {
+    gap: 10px;
+    padding: 58px 12px 0;
+    align-items: flex-end;
+    height: 360px;
+    bottom: auto;
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 65%, transparent 100%);
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.35) 65%, transparent 100%);
+  }
+  .cf-big-bar { width: 100%; flex: 1; border-radius: 14px; opacity: 0.28; }
   .cp-wrap { padding: 0 14px; }
-  .cp-head { margin-bottom: 24px; gap: 10px; }
-  .cp-title { font-size: clamp(2.5rem, 12vw, 3.6rem); }
-  .cp-stats { margin-bottom: 24px; border-radius: 12px; }
-  .cp-stats .stat-num { font-size: clamp(2.4rem, 10vw, 3.2rem); }
-  .cp-stats #stat-rank { font-size: clamp(1.9rem, 8vw, 2.5rem) !important; }
-  .cf-graph-box { padding: 16px 10px 10px; border-radius: 12px; }
-  .clean-list { padding: 4px 16px; border-radius: 12px; }
-  .cp-contests .list-row { flex-direction: column; align-items: flex-start; gap: 6px; padding: 14px 0; font-size: 0.92rem; }
-  .cp-contests .list-row .meta { font-size: 0.8rem; }
+  .cp-head { margin-bottom: 18px; gap: 6px; }
+  .cp-head .ch-kicker { font-size: 0.68rem; }
+  .cp-title { font-size: clamp(2.4rem, 11.5vw, 3.3rem); }
+  .profile-handle-link { font-size: 0.74rem; }
 
-  /* Research section */
-  .res-mega-title { font-size: clamp(2.6rem, 12vw, 3.8rem); }
-  .res-entry { grid-template-columns: 44px 1fr; gap: 14px; padding: 20px 16px; border-radius: 18px; }
-  .res-entry:hover { transform: none; }
-  .pip { width: 40px; height: 40px; font-size: 0.92rem; }
-  .res-status { font-size: 0.66rem; }
-  .res-title { font-size: 1.18rem; margin-bottom: 6px; }
-  .res-desc { font-size: 0.88rem; margin-bottom: 12px; }
-  .res-tag { font-size: 0.66rem; padding: 4px 9px; }
-  .res-links a { font-size: 0.68rem; padding: 7px 12px; }
+  /* Compact 3-column stats strip on mobile (saves huge vertical space!) */
+  .cp-stats { margin-bottom: 20px; border-radius: 12px; padding: 0 6px; }
+  .stats-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cp-stats .stat-cell { border-bottom: none; border-right: 1px solid rgba(255, 255, 255, 0.12); padding: 14px 4px; text-align: center; }
+  .cp-stats .stat-cell:last-child { border-right: none; }
+  .cp-stats .stat-num { font-size: clamp(1.5rem, 6.8vw, 2.2rem); margin-bottom: 4px; }
+  .cp-stats #stat-rank { font-size: clamp(1.05rem, 4.4vw, 1.4rem) !important; }
+  .cp-stats .stat-lbl { font-size: 0.56rem; letter-spacing: 0.06em; line-height: 1.25; }
 
-  /* Chess section */
-  .chess-fullscreen { padding: 84px 0 60px; min-height: auto; }
-  .chess-flank { width: 96px; opacity: 0.34; }
-  .chess-flank-left { left: -12px; }
-  .chess-flank-right { right: -12px; }
-  .fp-king { width: 76px; top: 3%; }
-  .fp-bishop { width: 70px; bottom: 2%; }
-  .fp-knight { width: 84px; top: 3%; }
-  .fp-pawn-r { width: 66px; bottom: 2%; }
-  .chess-center-wrap { max-width: 100%; padding: 0 16px; }
-  .chess-head-center { margin-bottom: 24px; }
-  .chess-mega-title { font-size: clamp(2.4rem, 11vw, 3.4rem); }
-  .chess-kpi-grid { grid-template-columns: 1fr; gap: 12px; margin-bottom: 18px; }
-  .chess-kpi { display: flex; justify-content: space-between; align-items: center; padding: 20px 22px; text-align: left; }
-  .ck-num { font-size: clamp(2rem, 9vw, 2.7rem); margin-bottom: 0; }
-  .ck-lbl { font-size: 0.72rem; letter-spacing: 0.08em; text-align: right; max-width: 130px; }
-  .wdl-panel { padding: 18px 18px; border-radius: 12px; margin-bottom: 18px; }
-  .wdl-head { font-size: 0.76rem; gap: 8px; }
-  .wdl-track { height: 14px; }
-  .chess-format-row { padding: 18px 8px; gap: 16px; }
-  .cf-fmt strong { font-size: 1.4rem; }
-  .cf-fmt span { font-size: 0.66rem; }
+  .panel-cap { font-size: 0.66rem; margin-bottom: 8px; gap: 8px; }
+  .cf-graph-box { padding: 12px 6px 6px; border-radius: 12px; }
+  .cf-axis { font-size: 13px; }
+  .cf-axis-year { font-size: 11px; }
+  .clean-list { padding: 2px 14px; border-radius: 12px; }
+  .cp-contests .list-row { flex-direction: column; align-items: flex-start; gap: 4px; padding: 12px 0; font-size: 0.88rem; }
+  .cp-contests .list-row .meta { font-size: 0.74rem; }
+
+  /* Research section — razor-straight full-width cards */
+  .res-fullscreen { padding: 78px 0 48px; }
+  .res-layout { gap: 20px; }
+  .res-mega-title { font-size: clamp(2.4rem, 11.5vw, 3.4rem); }
+  .robot-art img { max-height: 36svh; }
+  .res-entry { grid-template-columns: 40px 1fr; gap: 12px; padding: 18px 14px; border-radius: 16px; transform: none !important; opacity: 1 !important; }
+  .res-entry:hover { transform: none !important; }
+  .pip { width: 38px; height: 38px; font-size: 0.86rem; transform: none !important; }
+  .res-status { font-size: 0.62rem; }
+  .res-title { font-size: 1.12rem; margin-bottom: 5px; }
+  .res-desc { font-size: 0.86rem; margin-bottom: 10px; line-height: 1.45; }
+  .res-tag { font-size: 0.62rem; padding: 4px 8px; }
+  .res-links a { font-size: 0.66rem; padding: 6px 11px; }
+
+  /* Chess section — clean top corner pieces ABOVE heading, ZERO text overlap! */
+  .chess-fullscreen { padding: 138px 0 54px; min-height: auto; }
+  .chess-flank { width: 88px; height: 90px; bottom: auto; top: 58px; opacity: 0.92; transform: none !important; }
+  .chess-flank-left { left: 10px; }
+  .chess-flank-right { right: 10px; }
+  .fp-bishop, .fp-pawn-r, .fp-rook, .fp-queen, .fp-pawn-lt, .fp-knight-lb, .fp-bishop-rt, .fp-rook-rb { display: none; }
+  .fp-king { width: 52px; top: 0; left: 6px; position: absolute; transform: rotate(-6deg) !important; opacity: 1 !important; }
+  .fp-knight { width: 58px; top: 4px; right: 6px; position: absolute; transform: scaleX(-1) rotate(-6deg) !important; opacity: 1 !important; }
+  .chess-center-wrap { max-width: 100%; padding: 0 14px; }
+  .chess-head-center { margin-bottom: 20px; }
+  .chess-mega-title { font-size: clamp(2.2rem, 10.5vw, 3.1rem); margin-bottom: 8px; }
+  .chess-kpi-grid { grid-template-columns: 1fr; gap: 10px; margin-bottom: 14px; }
+  .chess-kpi { display: flex; justify-content: space-between; align-items: center; padding: 16px 18px; text-align: left; border-top-width: 3px; opacity: 1 !important; transform: none !important; }
+  .ck-num { font-size: clamp(1.9rem, 8.5vw, 2.5rem); margin-bottom: 0; }
+  .ck-lbl { font-size: 0.68rem; letter-spacing: 0.08em; text-align: right; max-width: 130px; }
+  .wdl-panel { padding: 16px; border-radius: 12px; margin-bottom: 14px; }
+  .wdl-head { font-size: 0.72rem; gap: 6px; margin-bottom: 10px; }
+  .wdl-track { height: 12px; }
+  .chess-format-row { padding: 16px 6px; gap: 14px; }
+  .cf-fmt strong { font-size: 1.32rem; }
+  .cf-fmt span { font-size: 0.64rem; }
+
+  /* Contact section — always crisp & visible on mobile */
+  .contact-top, .contact-email-bar, .contact-card { opacity: 1 !important; transform: none !important; }
+  .contact-watermark { display: none; }
 
   /* Toast */
   .toast { left: 16px; right: 16px; bottom: 16px; text-align: center; }

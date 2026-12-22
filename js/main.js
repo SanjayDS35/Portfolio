@@ -330,6 +330,13 @@ function renderCFGraph(points) {
     const dot = createSvgEl('circle', {
       class: 'cf-dot', cx: xAt(p, i).toFixed(1), cy: yAt(p.rating).toFixed(1), r: 6
     });
+    const isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+    dot.addEventListener('click', () => {
+      if (!readout) return;
+      const delta = p.rating - (Number.isFinite(p.oldRating) ? p.oldRating : 0);
+      const dStr = delta >= 0 ? `+${delta}` : String(delta);
+      readout.textContent = `${formatShortDate(p.ts, true)} · Rating ${p.rating} (${dStr})`;
+    });
     dot.addEventListener('mouseenter', () => {
       if (!readout) return;
       const delta = p.rating - (Number.isFinite(p.oldRating) ? p.oldRating : 0);
@@ -337,7 +344,7 @@ function renderCFGraph(points) {
       readout.textContent = `${formatShortDate(p.ts, true)} · Rating ${p.rating} (${dStr})`;
     });
     dot.addEventListener('mouseleave', () => {
-      if (readout) readout.textContent = 'Hover a point';
+      if (readout) readout.textContent = isTouch ? 'Tap a point' : 'Hover a point';
     });
     frag.appendChild(dot);
   });
@@ -535,6 +542,11 @@ function hydrate() {
   const sendMail = document.getElementById('send-email-contact');
   if (emailLink) { emailLink.textContent = PROFILE.email; emailLink.href = `mailto:${PROFILE.email}`; }
   if (sendMail) { sendMail.href = `mailto:${PROFILE.email}`; }
+
+  const readoutInit = document.getElementById('cf-readout');
+  if (readoutInit && window.matchMedia && window.matchMedia('(hover: none)').matches) {
+    readoutInit.textContent = 'Tap a point';
+  }
 
   renderCFGraph(PROFILE.ratingPoints);
   renderContestRows(PROFILE.contests);
@@ -946,6 +958,7 @@ function initScroll() {
   }
 
   function resetChessCounters() {
+    if (window.innerWidth <= 640) return;
     activeCounterTweens.forEach((tw) => tw.kill());
     activeCounterTweens = [];
     document.querySelectorAll('#chess-kpi-grid .ck-num').forEach((el) => {
