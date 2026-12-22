@@ -95,26 +95,55 @@ function toast(msg) {
   toast._t = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-/* ---------- Subtle 3D Mouse Parallax on the 8 Hero Cards ---------- */
+/* ---------- Silky GPU-Only Mouse Parallax (Isolated on Inner <img>) ---------- */
 function initCardParallax() {
+  if (!window.matchMedia || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
   const hero = document.getElementById('intro');
-  const cards = document.querySelectorAll('.spread-card');
+  const cards = [...document.querySelectorAll('.spread-card')];
   if (!hero || !cards.length) return;
-  const baseRots = [-16, -6, 6, 16, 14, 5, -5, -14];
+
+  const imgs = cards.map((c) => c.querySelector('img')).filter(Boolean);
+  if (!imgs.length) return;
+
+  let targetX = 0, targetY = 0;
+  let curX = 0, curY = 0;
+  let rafId = 0;
+
+  function tick() {
+    curX += (targetX - curX) * 0.08;
+    curY += (targetY - curY) * 0.08;
+
+    imgs.forEach((img, i) => {
+      const card = cards[i];
+      const isLeft = card.classList.contains('sc-left');
+      const depth = i % 4 === 1 || i % 4 === 2 ? 14 : 9;
+      const dx = (curX * depth * (isLeft ? -1 : 1)).toFixed(2);
+      const dy = (curY * depth * (i < 4 ? 0.65 : -0.65)).toFixed(2);
+      img.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.015)`;
+    });
+
+    if (Math.abs(targetX - curX) > 0.001 || Math.abs(targetY - curY) > 0.001) {
+      rafId = requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  }
+
+  const schedule = () => {
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  };
 
   hero.addEventListener('mousemove', (e) => {
-    const x = e.clientX / window.innerWidth - 0.5;
-    const y = e.clientY / window.innerHeight - 0.5;
-    cards.forEach((card, i) => {
-      const isLeft = card.classList.contains('sc-left');
-      const depth = i % 4 === 1 || i % 4 === 2 ? 20 : 12;
-      const baseRot = baseRots[i] || 0;
-      card.style.marginLeft = `${x * depth * (isLeft ? -1 : 1)}px`;
-      card.style.marginTop = `${y * depth * (i < 4 ? 0.65 : -0.65)}px`;
-      if (window.gsap) {
-        window.gsap.to(card, { rotateY: x * 8, rotateX: -y * 6, rotate: baseRot, duration: 0.45, ease: 'power2.out', overwrite: 'auto' });
-      }
-    });
+    if (window.scrollY > window.innerHeight) return;
+    targetX = e.clientX / window.innerWidth - 0.5;
+    targetY = e.clientY / window.innerHeight - 0.5;
+    schedule();
+  }, { passive: true });
+
+  hero.addEventListener('mouseleave', () => {
+    targetX = 0;
+    targetY = 0;
+    schedule();
   }, { passive: true });
 }
 
@@ -616,16 +645,16 @@ function initScroll() {
     homeTweens.push(
       gsap.set('.hero-inner', { yPercent: 0, opacity: 1 }),
       gsap.fromTo(topCards,
-        { xPercent: 0, yPercent: 0, y: '-65vh', rotate: 0, scale: 0.74, opacity: 0 },
-        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [-16, -6, 6, 16][i] ?? 0, scale: (i) => (i === 1 || i === 2 ? 1.0 : 0.96), opacity: 1, duration: 0.95, stagger: 0.07, ease: 'back.out(1.2)', overwrite: 'auto' }
+        { xPercent: 0, yPercent: 0, y: '-42vh', rotate: (i) => [-6, -2, 2, 6][i] ?? 0, scale: 0.86, opacity: 0 },
+        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [-14, -6, 6, 14][i] ?? 0, scale: (i) => (i === 1 || i === 2 ? 1.0 : 0.96), opacity: 1, duration: 0.78, stagger: 0.055, ease: 'power3.out', force3D: true }
       ),
       gsap.fromTo(botCards,
-        { xPercent: 0, yPercent: 0, y: '65vh', rotate: 0, scale: 0.74, opacity: 0 },
-        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [14, 5, -5, -14][i] ?? 0, scale: (i) => (i === 1 || i === 2 ? 1.0 : 0.96), opacity: 1, duration: 0.95, stagger: 0.07, ease: 'back.out(1.2)', overwrite: 'auto' }
+        { xPercent: 0, yPercent: 0, y: '42vh', rotate: (i) => [6, 2, -2, -6][i] ?? 0, scale: 0.86, opacity: 0 },
+        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [12, 5, -5, -12][i] ?? 0, scale: (i) => (i === 1 || i === 2 ? 1.0 : 0.96), opacity: 1, duration: 0.78, stagger: 0.055, ease: 'power3.out', force3D: true }
       ),
       gsap.fromTo(heroItems,
         { y: 18, opacity: 0.9 },
-        { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, delay: 0.04, ease: 'power3.out', overwrite: 'auto' }
+        { y: 0, opacity: 1, duration: 0.55, stagger: 0.05, delay: 0.04, ease: 'power3.out', force3D: true }
       )
     );
   }
@@ -710,30 +739,31 @@ function initScroll() {
     return;
   }
 
-  // Double Curtain-Part Scroll Transition: left 4 slide LEFT, right 4 slide RIGHT into Codeforces!
+  // Double Curtain-Part Scroll Transition: smooth GPU-only scrub with zero jitter!
   gsap.to('.sc-1, .sc-2', {
-    xPercent: -85, yPercent: -22, rotate: -30, opacity: 0, ease: 'none', immediateRender: false,
-    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true }
+    xPercent: -80, yPercent: -20, rotate: -26, opacity: 0, ease: 'none', immediateRender: false, force3D: true,
+    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: 0.35 }
   });
   gsap.to('.sc-3, .sc-4', {
-    xPercent: 85, yPercent: -22, rotate: 30, opacity: 0, ease: 'none', immediateRender: false,
-    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true }
+    xPercent: 80, yPercent: -20, rotate: 26, opacity: 0, ease: 'none', immediateRender: false, force3D: true,
+    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: 0.35 }
   });
   gsap.to('.sc-5, .sc-6', {
-    xPercent: -85, yPercent: 22, rotate: 28, opacity: 0, ease: 'none', immediateRender: false,
-    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true }
+    xPercent: -80, yPercent: 20, rotate: 24, opacity: 0, ease: 'none', immediateRender: false, force3D: true,
+    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: 0.35 }
   });
   gsap.to('.sc-7, .sc-8', {
-    xPercent: 85, yPercent: 22, rotate: -28, opacity: 0, ease: 'none', immediateRender: false,
-    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: true }
+    xPercent: 80, yPercent: 20, rotate: -24, opacity: 0, ease: 'none', immediateRender: false, force3D: true,
+    scrollTrigger: { trigger: '#intro', start: 'top top', end: 'bottom top', scrub: 0.35 }
   });
 
   gsap.to('.hero-inner', {
-    yPercent: -20,
+    yPercent: -18,
     opacity: 0,
     ease: 'none',
     immediateRender: false,
-    scrollTrigger: { trigger: '#intro', start: '24% top', end: '86% top', scrub: true }
+    force3D: true,
+    scrollTrigger: { trigger: '#intro', start: '24% top', end: '86% top', scrub: 0.35 }
   });
 
   // Giant Codeforces 3-bar background scrub-rises organically in sync with scrolling into CP!

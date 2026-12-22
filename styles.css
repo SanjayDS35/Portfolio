@@ -293,11 +293,12 @@ img, svg { display: block; max-width: 100%; }
   border-radius: 16px;
   overflow: hidden;
   background: #ffffff;
-  box-shadow: 0 32px 76px rgba(0, 0, 0, 0.9), 0 0 0 2px rgba(255, 255, 255, 0.14);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.8), 0 0 0 1.5px rgba(255, 255, 255, 0.14);
   transform-origin: center 115%;
   will-change: transform, opacity;
+  contain: layout style;
+  backface-visibility: hidden;
   pointer-events: auto;
-  transition: box-shadow 0.25s ease;
 }
 
 .spread-card img {
@@ -306,6 +307,9 @@ img, svg { display: block; max-width: 100%; }
   display: block;
   user-select: none;
   -webkit-user-drag: none;
+  will-change: transform;
+  transform: translate3d(0, 0, 0) scale(1.015);
+  backface-visibility: hidden;
 }
 
 .spread-card:hover {
@@ -443,7 +447,7 @@ img, svg { display: block; max-width: 100%; }
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: clamp(108px, 11vh, 136px) 0 clamp(64px, 8vh, 96px);
+  padding: clamp(88px, 10svh, 114px) 0 clamp(28px, 4svh, 48px);
   overflow: hidden;
   background: #000000;
 }
@@ -495,21 +499,22 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .cp-head {
-  margin-bottom: clamp(32px, 4.5vh, 52px);
+  margin-bottom: clamp(16px, 2.6svh, 32px);
 }
 
 .cp-head .ch-kicker {
-  font-size: clamp(0.82rem, 1vw, 0.98rem);
+  font-size: clamp(0.76rem, 0.92vw, 0.9rem);
+  margin-bottom: 6px;
 }
 
 .cp-head .ch-sub {
   max-width: 560px;
-  font-size: clamp(1rem, 1.3vw, 1.24rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.08rem);
   color: rgba(243, 242, 238, 0.84);
 }
 
 .cp-title {
-  font-size: clamp(3.6rem, 7.2vw, 7rem);
+  font-size: clamp(2.8rem, min(5.6vw, 8.2svh), 5.6rem);
   text-shadow: 0 8px 34px rgba(0, 0, 0, 0.72);
 }
 
@@ -519,17 +524,17 @@ img, svg { display: block; max-width: 100%; }
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-radius: 14px;
-  padding: 0 clamp(24px, 3.5vw, 48px);
-  margin-bottom: clamp(32px, 4.5vh, 52px);
+  padding: 0 clamp(20px, 3vw, 44px);
+  margin-bottom: clamp(18px, 2.8svh, 32px);
   box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
 }
 
 .cp-stats .stat-cell {
-  padding: clamp(28px, 3.8vh, 46px) 20px;
+  padding: clamp(16px, 2.4svh, 30px) 18px;
 }
 
 .cp-stats .stat-num {
-  font-size: clamp(3.2rem, 5.4vw, 5.6rem);
+  font-size: clamp(2.4rem, min(4.6vw, 7svh), 4.6rem);
   font-weight: 700;
   letter-spacing: -0.04em;
   color: #ffffff;
@@ -537,24 +542,24 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .cp-stats #stat-rank {
-  font-size: clamp(2.4rem, 3.8vw, 4rem) !important;
+  font-size: clamp(2rem, min(3.4vw, 5.4svh), 3.4rem) !important;
   color: #f08cff !important;
 }
 
 .cp-stats .stat-lbl {
-  font-size: clamp(0.84rem, 1vw, 0.98rem);
+  font-size: clamp(0.76rem, 0.9vw, 0.9rem);
   font-weight: 600;
   color: rgba(255, 255, 255, 0.9);
 }
 
 .cp-grid-full {
   grid-template-columns: 1.28fr 0.72fr;
-  gap: clamp(28px, 3.6vw, 54px);
+  gap: clamp(22px, 3vw, 44px);
 }
 
 .cp-contests .list-row {
-  padding: clamp(16px, 2.3vh, 24px) 0;
-  font-size: clamp(1.04rem, 1.3vw, 1.24rem);
+  padding: clamp(10px, 1.45svh, 16px) 0;
+  font-size: clamp(0.9rem, 1.12vw, 1.08rem);
   font-weight: 600;
   align-items: center;
 }
@@ -625,11 +630,11 @@ img, svg { display: block; max-width: 100%; }
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 14px;
-  padding: 26px 24px 16px;
+  padding: 16px 18px 10px;
   box-shadow: 0 24px 52px rgba(0, 0, 0, 0.6);
 }
 
-#cf-svg { width: 100%; height: auto; display: block; }
+#cf-svg { width: 100%; height: auto; max-height: 36svh; display: block; }
 .cf-axis { font-family: var(--mono); font-size: 11px; font-weight: 600; fill: rgba(255, 255, 255, 0.84); }
 .cf-axis-year { font-family: var(--mono); font-size: 10px; font-weight: 500; fill: rgba(255, 255, 255, 0.48); }
 .cf-line { fill: none; stroke: #ffffff; stroke-width: 3.2; stroke-linejoin: round; stroke-dasharray: 1000; stroke-dashoffset: 1000; }
@@ -675,7 +680,7 @@ img, svg { display: block; max-width: 100%; }
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(92px, 12vh, 136px) 0;
+  padding: clamp(86px, 10svh, 114px) 0 clamp(32px, 4svh, 52px);
   overflow: hidden;
   position: relative;
 }
@@ -812,25 +817,25 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .chess-head-center {
-  margin-bottom: clamp(32px, 5vh, 52px);
+  margin-bottom: clamp(18px, 3svh, 36px);
 }
 
 .chess-head-center .ch-kicker {
   justify-content: center;
-  font-size: clamp(0.82rem, 1vw, 0.96rem);
+  font-size: clamp(0.76rem, 0.92vw, 0.9rem);
 }
 
 .chess-mega-title {
-  font-size: clamp(3.4rem, 7.2vw, 6.4rem);
+  font-size: clamp(2.8rem, min(6vw, 8.6svh), 5.6rem);
   font-weight: 700;
   letter-spacing: -0.048em;
   line-height: 0.96;
   color: #ffffff;
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 
 .chess-sub-center {
-  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  font-size: clamp(0.92rem, 1.15vw, 1.08rem);
   color: var(--muted);
   max-width: 640px;
   margin: 0 auto;
@@ -839,8 +844,8 @@ img, svg { display: block; max-width: 100%; }
 .chess-kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-  margin-bottom: 30px;
+  gap: clamp(14px, 2vw, 22px);
+  margin-bottom: clamp(16px, 2.5svh, 26px);
 }
 
 .chess-kpi {
@@ -848,7 +853,7 @@ img, svg { display: block; max-width: 100%; }
   border: 1px solid rgba(255, 255, 255, 0.18);
   border-top: 4px solid var(--chess-cream);
   border-radius: 14px;
-  padding: clamp(32px, 4.4vh, 54px) 22px;
+  padding: clamp(20px, 3svh, 38px) 18px;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   transition: transform 0.22s ease, border-color 0.22s ease;
@@ -863,12 +868,12 @@ img, svg { display: block; max-width: 100%; }
 .chess-kpi.kpi-wins { border-top-color: #81b64c; }
 
 .ck-num {
-  font-size: clamp(3.2rem, 6vw, 5.6rem);
+  font-size: clamp(2.5rem, min(5vw, 7.6svh), 4.6rem);
   font-weight: 700;
   letter-spacing: -0.045em;
   line-height: 1;
   color: #ffffff;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
 }
 
 .kpi-peak .ck-num { color: #f6f669; }
@@ -876,7 +881,7 @@ img, svg { display: block; max-width: 100%; }
 
 .ck-lbl {
   font-family: var(--mono);
-  font-size: clamp(0.82rem, 1.05vw, 0.98rem);
+  font-size: clamp(0.76rem, 0.92vw, 0.9rem);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -888,8 +893,8 @@ img, svg { display: block; max-width: 100%; }
   background: rgba(14, 16, 14, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
-  padding: 26px 30px;
-  margin-bottom: 26px;
+  padding: clamp(16px, 2.4svh, 24px) 26px;
+  margin-bottom: clamp(16px, 2.4svh, 24px);
   backdrop-filter: blur(12px);
 }
 
@@ -944,7 +949,7 @@ img, svg { display: block; max-width: 100%; }
   border-top: 1px solid rgba(255, 255, 255, 0.18);
   border-bottom: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(0, 0, 0, 0.62);
-  padding: 24px 12px;
+  padding: clamp(14px, 2svh, 22px) 12px;
 }
 
 .cf-fmt {
@@ -987,7 +992,7 @@ img, svg { display: block; max-width: 100%; }
   min-height: 100svh;
   display: flex;
   align-items: stretch;
-  padding: clamp(108px, 11.5vh, 136px) 0 clamp(40px, 5vh, 64px);
+  padding: clamp(86px, 10svh, 114px) 0 clamp(24px, 3svh, 42px);
   overflow: hidden;
 }
 
@@ -1020,7 +1025,7 @@ img, svg { display: block; max-width: 100%; }
 }
 
 .res-mega-title {
-  font-size: clamp(3.6rem, 8.2vw, 7.6rem);
+  font-size: clamp(2.8rem, min(6.6vw, 9.6svh), 6.2rem);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 0.92;
@@ -1039,7 +1044,7 @@ img, svg { display: block; max-width: 100%; }
 
 .robot-art img {
   width: 100%;
-  max-height: 76svh;
+  max-height: 62svh;
   object-fit: contain;
   object-position: left bottom;
   display: block;
@@ -1058,28 +1063,28 @@ img, svg { display: block; max-width: 100%; }
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding-bottom: clamp(28px, 4vh, 48px);
+  padding-bottom: clamp(12px, 2svh, 28px);
 }
 
 .res-entries {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 18px;
+  gap: clamp(12px, 1.8svh, 18px);
 }
 
 /* Frosted glass blocks echoing the floating navbar aesthetic */
 .res-entry {
   display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 24px;
+  grid-template-columns: 58px 1fr;
+  gap: 20px;
   align-items: center;
-  padding: clamp(24px, 3.2vh, 34px) clamp(24px, 2.8vw, 36px);
+  padding: clamp(16px, 2.2svh, 26px) clamp(20px, 2.4vw, 32px);
   background: rgba(10, 10, 12, 0.86);
   backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(18px) saturate(150%);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 24px;
+  border-radius: 22px;
   box-shadow: 0 16px 44px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
   will-change: transform, opacity;
@@ -1134,19 +1139,19 @@ img, svg { display: block; max-width: 100%; }
 .res-entry:nth-child(3) .res-status { color: #38c083; }
 
 .res-title {
-  font-size: clamp(1.38rem, 2.2vw, 1.95rem);
+  font-size: clamp(1.2rem, min(1.85vw, 2.9svh), 1.72rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   line-height: 1.16;
-  margin-bottom: 10px;
+  margin-bottom: 6px;
   color: #ffffff;
 }
 
 .res-desc {
-  font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+  font-size: clamp(0.88rem, 1vw, 1rem);
   color: rgba(243, 242, 238, 0.72);
-  line-height: 1.55;
-  margin-bottom: 16px;
+  line-height: 1.48;
+  margin-bottom: 10px;
 }
 
 .res-tags {
@@ -1202,10 +1207,10 @@ img, svg { display: block; max-width: 100%; }
 /* ---------- 04 / CONTACT & FOOTER ---------- */
 .contact-section {
   position: relative;
-  min-height: 76svh;
+  min-height: 68svh;
   display: flex;
   align-items: center;
-  padding: clamp(96px, 14vh, 148px) 0 clamp(68px, 9vh, 104px);
+  padding: clamp(86px, 10svh, 118px) 0 clamp(44px, 6svh, 76px);
   overflow: hidden;
   background: #000000;
 }
@@ -1241,16 +1246,16 @@ img, svg { display: block; max-width: 100%; }
 
 .contact-top {
   max-width: 780px;
-  margin-bottom: clamp(36px, 5.5vh, 58px);
+  margin-bottom: clamp(22px, 3.6svh, 42px);
 }
 
 .contact-mega-title {
-  font-size: clamp(3.4rem, 8.8vw, 7.8rem);
+  font-size: clamp(3rem, min(7vw, 10svh), 6.4rem);
   font-weight: 700;
   letter-spacing: -0.052em;
   line-height: 0.94;
   color: #ffffff;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 
 .contact-lead {
