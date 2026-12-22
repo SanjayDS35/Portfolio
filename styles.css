@@ -281,27 +281,48 @@ img, svg { display: block; max-width: 100%; }
   background: var(--bg);
 }
 
-/* Oversized 4-Card Spread using user's exact sliced PNG playing cards */
+/* Symmetric flex card rows — identical balanced spacing on EVERY screen size */
 .poker-stage {
   position: absolute;
   inset: 0;
   z-index: 0;
   display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
   overflow: hidden;
   perspective: 1400px;
   pointer-events: none;
 }
 
+.card-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(10px, 3vw, 56px);
+  width: 100%;
+  flex-shrink: 0;
+  padding: 0 clamp(8px, 2vw, 32px);
+}
+
+.card-row-top {
+  align-items: flex-end;
+  margin-top: clamp(-118px, -11svh, -40px);
+}
+
+.card-row-bot {
+  align-items: flex-start;
+  margin-bottom: clamp(-126px, -12svh, -42px);
+}
+
 .spread-card {
-  position: absolute;
-  width: clamp(205px, min(23.5vw, 33svh), 370px);
-  border-radius: 16px;
+  position: relative;
+  flex: 0 0 auto;
+  width: clamp(84px, min(21.5vw, 31svh), 350px);
+  border-radius: clamp(9px, 1.2vw, 16px);
   overflow: hidden;
   background: #ffffff;
   box-shadow: 0 22px 48px rgba(0, 0, 0, 0.8), 0 0 0 1.5px rgba(255, 255, 255, 0.14);
-  transform-origin: center 115%;
+  transform-origin: center center;
   will-change: transform, opacity;
   contain: layout style;
   backface-visibility: hidden;
@@ -324,17 +345,16 @@ img, svg { display: block; max-width: 100%; }
   z-index: 4;
 }
 
-/* Top Row — fills width edge-to-edge while staying cleanly above text */
-.sc-1 { left: 1%;    top: -8%;  transform: rotate(-14deg) scale(0.96); z-index: 1; }
-.sc-2 { left: 26%;   top: -13%; transform: rotate(-6deg)  scale(1.0);  z-index: 2; }
-.sc-3 { right: 26%;  top: -13%; transform: rotate(6deg)   scale(1.0);  z-index: 2; }
-.sc-4 { right: 1%;   top: -8%;  transform: rotate(14deg)  scale(0.96); z-index: 1; }
+/* Symmetric gentle fan angles (identical left & right) */
+.sc-1 { transform: rotate(-12deg); top: 14px; z-index: 1; }
+.sc-2 { transform: rotate(-4deg);  top: 0;    z-index: 2; }
+.sc-3 { transform: rotate(4deg);   top: 0;    z-index: 2; }
+.sc-4 { transform: rotate(12deg);  top: 14px; z-index: 1; }
 
-/* Bottom Row — fills lower half seamlessly with balanced center framing */
-.sc-5 { left: 1.5%;  bottom: -14%; transform: rotate(12deg)  scale(0.96); z-index: 1; }
-.sc-6 { left: 26.5%; bottom: -17%; transform: rotate(5deg)   scale(1.0);  z-index: 2; }
-.sc-7 { right: 26.5%;bottom: -17%; transform: rotate(-5deg)  scale(1.0);  z-index: 2; }
-.sc-8 { right: 1.5%; bottom: -14%; transform: rotate(-12deg) scale(0.96); z-index: 1; }
+.sc-5 { transform: rotate(12deg);  bottom: 14px; z-index: 1; }
+.sc-6 { transform: rotate(4deg);   bottom: 0;    z-index: 2; }
+.sc-7 { transform: rotate(-4deg);  bottom: 0;    z-index: 2; }
+.sc-8 { transform: rotate(-12deg); bottom: 14px; z-index: 1; }
 
 /* Crisp dark horizontal band + subtle radial vignette so white hero text always pops */
 .hero-scrim {
@@ -1452,15 +1472,6 @@ footer {
 @media (max-width: 940px) {
   .cp-grid, .cp-grid-full { grid-template-columns: 1fr; gap: 22px; }
   .cp-stats { padding: 4px 16px; }
-  .spread-card { width: clamp(140px, 31vw, 230px); border-radius: 12px; }
-  .sc-1 { left: -6%; top: 5%; }
-  .sc-2 { left: 17%; top: 2%; }
-  .sc-3 { right: 17%; top: 2%; }
-  .sc-4 { right: -6%; top: 5%; }
-  .sc-5 { left: -6%; bottom: -3%; }
-  .sc-6 { left: 17%; bottom: -5%; }
-  .sc-7 { right: 17%; bottom: -5%; }
-  .sc-8 { right: -6%; bottom: -3%; }
   .hero-intro { width: 100%; max-width: 620px; padding: 0 4px; }
 }
 
@@ -1473,18 +1484,15 @@ footer {
   .nav-links a { font-size: 0.62rem; padding: 7px 9px; letter-spacing: 0.04em; }
   .nav-contact { display: inline-flex; margin-left: 2px; font-size: 0.62rem; padding: 7px 9px; letter-spacing: 0.04em; }
 
-  /* Hero section — crisp centered text with zero overflow */
+  /* Hero section — crisp centered text with symmetric top & bottom card rows */
   .hero { padding: 76px 18px 36px; }
   .hero-inner { width: 100%; max-width: 100%; padding: 12px 0; }
-  .spread-card { width: clamp(104px, 30vw, 146px); border-radius: 10px; }
-  .sc-1 { left: -8%; top: 9%; }
-  .sc-2 { left: 16%; top: 6%; }
-  .sc-3 { right: 16%; top: 6%; }
-  .sc-4 { right: -8%; top: 9%; }
-  .sc-5 { left: -8%; bottom: -2%; }
-  .sc-6 { left: 16%; bottom: -3%; }
-  .sc-7 { right: 16%; bottom: -3%; }
-  .sc-8 { right: -8%; bottom: -2%; }
+  .card-row { gap: 8px; padding: 0 6px; }
+  .card-row-top { margin-top: 46px; }
+  .card-row-bot { margin-bottom: -14px; }
+  .spread-card { width: clamp(82px, 22vw, 118px); border-radius: 9px; }
+  .sc-1, .sc-4 { top: 8px; }
+  .sc-5, .sc-8 { bottom: 8px; }
   .hero-meta { font-size: 0.62rem; letter-spacing: 0.1em; line-height: 1.5; max-width: 290px; margin: 0 auto 10px; }
   .hero-name { font-size: clamp(2.75rem, 14.5vw, 4.2rem); margin-bottom: 12px; }
   .hero-intro { width: 100%; max-width: 330px; font-size: 0.94rem; margin: 0 auto 22px; padding: 0; }

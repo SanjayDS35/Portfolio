@@ -657,12 +657,12 @@ function initScroll() {
     homeTweens.push(
       gsap.set('.hero-inner', { yPercent: 0, opacity: 1 }),
       gsap.fromTo(topCards,
-        { xPercent: 0, yPercent: 0, y: '-42vh', rotate: (i) => [-6, -2, 2, 6][i] ?? 0, scale: 0.86, opacity: 0 },
-        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [-14, -6, 6, 14][i] ?? 0, scale: (i) => (i === 1 || i === 2 ? 1.0 : 0.96), opacity: 1, duration: 0.78, stagger: 0.055, ease: 'power3.out', force3D: true }
+        { xPercent: 0, yPercent: 0, y: '-42vh', rotate: (i) => [-6, -2, 2, 6][i] ?? 0, scale: 0.88, opacity: 0 },
+        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [-12, -4, 4, 12][i] ?? 0, scale: 1, opacity: 1, duration: 0.78, stagger: 0.055, ease: 'power3.out', force3D: true }
       ),
       gsap.fromTo(botCards,
-        { xPercent: 0, yPercent: 0, y: '42vh', rotate: (i) => [6, 2, -2, -6][i] ?? 0, scale: 0.86, opacity: 0 },
-        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [12, 5, -5, -12][i] ?? 0, scale: (i) => (i === 1 || i === 2 ? 1.0 : 0.96), opacity: 1, duration: 0.78, stagger: 0.055, ease: 'power3.out', force3D: true }
+        { xPercent: 0, yPercent: 0, y: '42vh', rotate: (i) => [6, 2, -2, -6][i] ?? 0, scale: 0.88, opacity: 0 },
+        { xPercent: 0, yPercent: 0, y: 0, rotate: (i) => [12, 4, -4, -12][i] ?? 0, scale: 1, opacity: 1, duration: 0.78, stagger: 0.055, ease: 'power3.out', force3D: true }
       ),
       gsap.fromTo(heroItems,
         { y: 18, opacity: 0.9 },
